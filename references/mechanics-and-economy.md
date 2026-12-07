@@ -24,3 +24,7 @@ Use the user's current budget and the in-game listing/offer screens. Compare the
 ## Training, progression and club management
 
 Training speed, age effects, progression caps, repeat-training effects, market-value changes, specialist selection, sponsor counts, savings returns and upgrade priorities are unverified here. Treat each as unknown until evidence is recorded for the relevant game version and platform. Avoid investing the user's resources based on the former guide's unsupported figures.
+
+## Testing an unverified claim
+
+The numerical and hidden-mechanic claims in the audit are not current instructions. If the user wants to investigate one, frame it as a hypothesis and record the game version/platform, observed starting conditions, exact in-game values, method and results. Compare like with like where possible, note confounders, and keep the conclusion provisional. Do not spend currency or change a lineup on the assumption that an unverified bonus or price rule is real.
