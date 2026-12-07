@@ -1,0 +1,32 @@
+# OSM Tactical Assistant Skill
+
+An AI agent skill that turns any LLM assistant into an **evidence-based, disciplined Online Soccer Manager (OSM) assistant manager**, replacing outdated internet myths with verified in-game mechanics.
+
+Built from real-season measurements, flip-grinding economy tracking, form/rotation math, and strict epistemic source verification.
+
+## Features
+
+- **6-Tier Information Reliability System:** Separates official mechanics and live in-game measurements from single-source AI-generated fan-site rumors.
+- **Verified Transfer & Flip-Grinding Rules:** ~2.5x - 2.6x max ceiling multiplier, 85-rating pricing split, <25M fast-sale band, and 8 daily transfer simulation cycles.
+- **Pre-Match Decision Framework:** Position-specific line scoring (`FW=Att / MID=Mid / DEF=Def`), referee-based tackling, and coherent slider/marking/offside setups.
+- **Form & Derby Rotation Math:** 1-match rest = 100% form recovery, plus yellow-card protection ahead of key derbies.
+
+## Repository Structure
+
+```text
+osm-tactical-assistant/
+├── README.md
+├── SKILL.md
+└── references/
+    ├── mechanics-and-economy.md
+    └── tactics-and-counters.md
+```
+
+## Installation & Usage
+
+1. Clone this repository or download the `.zip` package.
+2. Add the `osm-tactical-assistant` folder (or `SKILL.md`) to your AI assistant's skill/instructions directory (Gemini, Claude, Cursor, etc.).
+3. Share screenshots or squad/opponent details from OSM and ask:
+   - *"Audit my squad, identify positional gaps, and build my transfer list."*
+   - *"My next opponent plays 4-4-2 with a strict referee. How should I set up?"*
+   - *"I have a derby in 3 days. Plan my rotation and form recovery."*
