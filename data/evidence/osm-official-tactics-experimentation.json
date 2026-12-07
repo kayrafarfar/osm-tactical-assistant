@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "official-tactics-experimentation-guidance",
+  "claim": "OSM's official Help Center encourages managers to try different tactics and says which tactic suits a team is uncertain; this is general advice, not evidence of a specific match-engine effect.",
+  "reliability_tier": 1,
+  "status": "verified",
+  "reviewed_at": "2026-12-07",
+  "scope": {
+    "locale": "en"
+  },
+  "evidence": [
+    {
+      "type": "official_source",
+      "description": "The Help Center landing page states: \"There are several tactics you can try! Give them a try. You never know what can suit your team.\"",
+      "method": "Read the English OSM Help Center landing page; verified only the presence and wording of this general guidance.",
+      "source_name": "Online Soccer Manager Help Center",
+      "url": "https://support.onlinesoccermanager.com/hc/en-us",
+      "observed_at": "2026-12-07",
+      "limitations": "The page does not document particular tactical mechanics, formations, slider effects, counters, or game-version behavior. No publication date was shown."
+    }
+  ],
+  "notes": "This official statement supports experimentation as general advice only; do not infer tactical effectiveness from it."
+}

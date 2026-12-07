@@ -1,9 +1,11 @@
 # Match observations
 
-Store one match observation per `.json` file in this directory. Validate records
-against `schemas/match-observation.schema.json` with
-`python scripts/validate_data.py`.
+Bu dizine her `.json` dosyasında bir maç gözlemi ekleyin. Kök dizinden
+`python scripts/validate_data.py` çalıştırarak
+`schemas/match-observation.schema.json` şemasına göre doğrulayın.
 
-Enter only observed or user-provided match data. Keep tactical conclusions in
-`hypothesis_note` as hypotheses; a valid record is not proof that a tactic
-caused a result.
+Yalnızca kullanıcı tarafından sağlanan veya ekrandan gözlemlenen bilgileri
+kaydedin; okunmayan değerleri tahmin etmek yerine `observation_notes` içinde
+belirtin. `hypothesis_note` olası açıklamaları kaydetmek içindir, kanıtlanmış
+nedensellik değildir. Küçük veya farklı koşullardaki maç örnekleri bir taktiğin
+sonuca neden olduğunu göstermez.

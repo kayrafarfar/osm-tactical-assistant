@@ -1,64 +1,38 @@
-# Tactics, Counters, and Match Analysis
+# Tactical analysis and match review
 
-This reference covers slider coherence, marking and offside rules, referee-based tackling adjustments, and the post-match tracking template.
+## What this guide supports
 
-## 1. Slider Coherence (Pressing / Style / Tempo)
+This is a decision framework, not a verified OSM counter chart. The previous guide's slider combinations, line instructions, marking/offside rules, referee mapping and formation-specific counters had no source, version, or test data in the repository. They are listed in the [legacy claim audit](claim-audit.md); none should be presented as a proven match-engine rule.
 
-Keep your three main sliders aligned; conflicting combinations reduce effectiveness:
+The [official OSM Help Center](https://support.onlinesoccermanager.com/hc/en-us) encourages trying tactics to see what suits a team. The wording is recorded in [`data/evidence/osm-official-tactics-experimentation.json`](../data/evidence/osm-official-tactics-experimentation.json); it is general advice, not evidence for any specific formation, setting or match-engine effect.
 
-- **Defensive Setup:** Sit Deep (low pressing) + Defensive + Slow Build-Up
-- **Balanced Setup:** Balanced + Balanced + Play Possession
-- **Attacking Setup:** Close Down Opposition / High Pressing + Attacking / All-Out Attack + High-Speed Passing
+Use the tactical options actually shown in the user's game. A general football argument (for example, preferring width when a squad has suitable wide players) is an inference, not evidence that the OSM engine rewards that choice.
 
-## 2. Line Instructions Alignment
+## Build a conditional plan
 
-Match line instructions to your tactical posture:
+Assess these factors when supplied:
 
-- **Attacking Set:** Forwards `Attack Only` / Midfielders `Stay in Position` (or `Push Forward`) / Defenders `Attacking Full-Backs` (or `Defend Deep`).
-- **Balanced Set:** Forwards `Support Midfield` / Midfielders `Stay in Position` / Defenders `Defend Deep`.
-- **Defensive Set:** Forwards `Drop Deep` / Midfielders `Protect Defense` / Defenders `Defend Deep`.
+- Relative team strength using comparable in-game measures, not an assumed overall-rating formula.
+- Position fit and quality of the likely starting XI and replacements.
+- Opponent formation, visible strengths and weaknesses, and how recently that setup was observed.
+- Home/away venue, match importance, form, fitness, injuries and suspensions.
+- Available tactical controls, referee information, and any user constraints.
 
-## 3. Marking and Offside Trap Rules
+Then give the user a preferred option and, where meaningful, an alternative. Explain the football reasoning, label unverified engine effects, and name the trade-off. Revisit the recommendation if missing information (especially an opponent change, unavailable starter, or unavailable setting) would alter it. Never frame a formation matchup as a guaranteed win formula.
 
-- **Numerical Superiority Rule:**
-  - If your defenders outnumber the opponent's forwards (e.g., 4 defenders vs 2 forwards) -> **Zonal Marking**
-  - If defenders equal forwards (e.g., 4 defenders vs 3 or 4 forwards) OR you are running **High Pressing (75+)** -> **Man Marking**
-- **Offside Trap:**
-  - Enable **only** with 3-4 defenders, high pressing, and a high defensive line.
-  - Keep **Off** when playing 5-6 defenders or a deep defensive block.
+Do not treat a tactical slider value, referee color, offside setting, marking choice, lineup instruction or other UI label as universal across versions/platforms. Ask for the relevant screen or exact options if it matters.
 
-## 4. Referee Strictness -> Tackling Guide
+## Record a match
 
-Always check the referee's card profile before kickoff and adjust tackling:
+`schemas/match-observation.schema.json` describes optional structured records. Save only results and conditions supplied by the user or transcribed from a screenshot. Record uncertainty rather than guessing unreadable values. Useful observations include:
 
-| Referee Color | Recommended Tackling |
-| :--- | :--- |
-| Green (Lenient) | Reckless |
-| Blue | Aggressive |
-| Yellow (Moderate) | Normal or Aggressive |
-| Orange | Normal |
-| Red (Strict) | Careful or Normal |
+- Date, competition, opponent and venue.
+- Both teams' displayed strengths and observed formations.
+- Our formation and settings, plus the opponent setup when known.
+- Starting lineup/availability context, if supplied.
+- Score, shots, shots on target, possession and notable events, if shown.
+- A short hypothesis, kept separate from the recorded facts.
 
-*Note:* When your squad is heavily favored, avoid unnecessary cards or suspensions against strict referees by dropping to `Normal`.
+## Learn cautiously
 
-## 5. Core Counter-Tactics Heuristics
-
-- **vs 4-3-3 A/B:** If stronger, play `4-3-3 B` or `4-3-3 A` with **Wing Play**; if weaker, play `5-3-1-1` or `4-5-1` **Counter-Attack**.
-- **vs 4-4-2 A/B:** `4-3-3 B` **Wing Play**, Zonal Marking (when 4v2 at the back), Offside Trap Off.
-- **vs 4-5-1 / 4-2-3-1:** `4-3-3 B` **Wing Play** or `4-2-3-1` **Shoot on Sight**.
-- **vs 5-3-2 / 6-3-1 (Park the Bus):** Patient Passing Game or high-tempo Wing Play; if weaker away from home, `5-2-3` Counter-Attack.
-
-## 6. Post-Match Data Collection Template
-
-Log every match to test tactical hypotheses in your own league (wait for at least 3 comparable matches before drawing conclusions):
-
-```text
-MATCH: [Date / Opponent] | VENUE: [Home/Away]
-RATINGS: [Own Rating] vs [Opponent Rating]
-OUR TACTIC: [Formation] | [Game Plan] | [Pressing/Style/Tempo] | [Marking/Offside/Tackling]
-OPPONENT: [Observed Formation]
-SCORE: [Score]
-STATS: Shots [Us/Them] | On Target [Us/Them] | Possession [%]
-EVENTS: [Red cards, penalties, injuries]
-HYPOTHESIS NOTE: [Observation]
-```
+Compare records with similar conditions and show the actual sample size and differences. A raw win/loss tally does not isolate a tactic's effect: team strength, opponent, venue, lineup and match events can all differ. A small or non-comparable sample is descriptive only. Do not invent a minimum sample that supposedly proves a counter or causal effect. Ask for more comparable observations when they could meaningfully distinguish between explanations.

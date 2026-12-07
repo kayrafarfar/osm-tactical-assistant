@@ -1,5 +1,8 @@
 import json
+import re
 import unittest
+from pathlib import Path
+from urllib.parse import unquote
 
 from jsonschema import ValidationError
 
@@ -29,10 +32,28 @@ class ValidateDataTests(unittest.TestCase):
                 {
                     "type": "live_observation",
                     "description": "Recorded from the in-game transfer screen.",
+                    "method": "Read the displayed value from a user-provided screenshot.",
                 }
             ],
         }
         validate_record(record, self.evidence_schema)
+
+    def test_rejects_evidence_without_verification_method(self):
+        record = {
+            "schema_version": 1,
+            "id": "missing-method",
+            "claim": "An observation without a recorded method.",
+            "reliability_tier": 2,
+            "status": "observed",
+            "evidence": [
+                {
+                    "type": "live_observation",
+                    "description": "A value was seen.",
+                }
+            ],
+        }
+        with self.assertRaises(ValidationError):
+            validate_record(record, self.evidence_schema)
 
     def test_rejects_evidence_without_provenance(self):
         record = {
@@ -53,7 +74,15 @@ class ValidateDataTests(unittest.TestCase):
             "date": "2026-12-01",
             "venue": "home",
             "ratings": {"us": 90, "opponent": 88},
-            "our_tactic": {"formation": "4-3-3 B"},
+            "our_tactic": {
+                "formation": "4-3-3 B",
+                "pressing": "High",
+                "style": "Attacking",
+                "tempo": "Fast",
+                "marking": "Zonal",
+                "offside_trap": "Off",
+                "tackling": "Normal",
+            },
             "score": {"us": 2, "opponent": 1},
             "stats": {"possession_us": 54},
         }
@@ -72,6 +101,51 @@ class ValidateDataTests(unittest.TestCase):
         }
         with self.assertRaises(ValidationError):
             validate_record(record, self.match_schema)
+
+    def test_accepts_match_context_and_observation_limits(self):
+        record = {
+            "schema_version": 1,
+            "id": "contextual-match-2026-12-01",
+            "date": "2026-12-01",
+            "venue": "away",
+            "ratings": {"us": 90, "opponent": 88},
+            "our_tactic": {"formation": "4-3-3 B"},
+            "score": {"us": 0, "opponent": 0},
+            "stats": {},
+            "context": {
+                "match_importance": "Cup semi-final",
+                "fitness": "Values transcribed from squad screen",
+            },
+            "observation_notes": "Opponent formation was not visible.",
+        }
+        validate_record(record, self.match_schema)
+
+    def test_markdown_local_links_resolve(self):
+        link_pattern = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
+        broken_links = []
+        for markdown_path in ROOT.rglob("*.md"):
+            text = markdown_path.read_text(encoding="utf-8")
+            for target in link_pattern.findall(text):
+                target = target.strip().split()[0].strip("<>")
+                if "://" in target or target.startswith(("mailto:", "//")):
+                    continue
+                local_target = unquote(target.split("#", 1)[0].split("?", 1)[0])
+                if not local_target:
+                    continue
+                resolved = (markdown_path.parent / Path(local_target)).resolve()
+                if not resolved.exists():
+                    broken_links.append(
+                        f"{markdown_path.relative_to(ROOT)} -> {local_target}"
+                    )
+
+        self.assertEqual([], broken_links, "\n".join(broken_links))
+
+    def test_skill_frontmatter_has_required_metadata(self):
+        skill_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        self.assertTrue(skill_text.startswith("---\n"))
+        metadata = skill_text.split("---", 2)[1]
+        self.assertRegex(metadata, r"(?m)^name: osm-tactical-assistant$")
+        self.assertRegex(metadata, r"(?m)^description: .+")
 
 
 if __name__ == "__main__":

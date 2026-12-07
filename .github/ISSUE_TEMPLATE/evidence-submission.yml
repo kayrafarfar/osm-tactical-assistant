@@ -32,21 +32,21 @@ body:
     id: evidence
     attributes:
       label: Evidence and provenance
-      description: Link the official page, describe the in-game observation, or identify independent sources.
-      placeholder: Include links, observation date, and how the evidence was collected.
+      description: Link the source or describe the in-game observation/test and its verification method.
+      placeholder: Include source name/link, collection method, date, game version/platform, sample size and limitations when known.
     validations:
       required: true
   - type: input
     id: game-version
     attributes:
       label: Game version, season, and platform
-      description: Add the context needed to reproduce or assess the evidence.
+      description: Add the context needed to reproduce or assess the evidence, if known.
     validations:
       required: false
   - type: textarea
     id: uncertainty
     attributes:
       label: Limitations or uncertainty
-      description: Note conflicting results, sample size, or details that could not be verified.
+      description: Note conflicting evidence, sample size, dependencies on game updates, or details that could not be verified.
     validations:
       required: false
