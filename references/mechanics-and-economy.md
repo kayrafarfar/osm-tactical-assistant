@@ -8,6 +8,8 @@ Check the current in-game screen or a dated official source before relying on a 
 
 ## Squad review without hidden formulas
 
+Do not assume nationality-based strength bonuses. In particular, the former claim that five same-nationality players yield a hidden squad bonus is unverified; this guide does not recommend selecting players on that basis.
+
 1. Copy the displayed player name/identifier, natural position, attributes or ratings, condition and availability as shown. Do not infer hidden role bonuses or translate one position's rating into another's unless the game documents it.
 2. Group the supplied players by position and identify likely starters and available substitutes. Show gaps and starter-to-backup differences only where the supplied measures are comparable.
 3. Use the user's priorities (for example immediate strength, depth, budget, youth development) to rank needs. If a preference or important player detail is missing, label the assumption rather than inventing it.

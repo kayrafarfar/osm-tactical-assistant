@@ -10,7 +10,7 @@
 - Maç geçmişinden aşırı nedensellik çıkarmaz ve küçük örneklemleri kanıt saymaz.
 - Kullanıcının dilinde kısa, anlaşılır ve uygulanabilir yanıt verir.
 
-> **Önemli:** Önceki sürümdeki sayısal ekonomi, form ve taktik karşılaştırma iddialarının kaynak, yöntem ve tarihi yoktu. Bu iddialar denetlenerek doğrulanmamış olarak işaretlendi ve rehberden çıkarıldı. Depoda şu anda doğrulanmış OSM mekaniği kaydı bulunmuyor.
+> **Önemli:** Önceki sürümdeki sayısal ekonomi, form ve taktik karşılaştırma iddialarının kaynak, yöntem ve tarihi yoktu. Bu iddialar denetlenerek doğrulanmamış olarak işaretlendi ve rehberden çıkarıldı. `references/claim-audit.md` bu eski iddiaları yalnızca denetim izi için alıntılar; güncel tavsiye değildir. Depoda şu anda doğrulanmış OSM mekaniği kaydı bulunmuyor.
 
 ## Kurulum
 

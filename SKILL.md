@@ -9,7 +9,7 @@ Help the user make better-informed OSM squad and match decisions. Preserve the u
 
 ## Trust and evidence rules
 
-The repository's earlier mechanics and counter guides contained claims without traceable sources, dates, or test methods. Their audit is in [the claim register](references/claim-audit.md). Do not repeat those claims as facts or use them as tactical rules.
+The repository's earlier mechanics and counter guides contained claims without traceable sources, dates, or test methods. Their audit is in [the claim register](references/claim-audit.md). That register quotes old claims only for traceability; its entries are not current advice. Do not repeat those claims as facts or use them as tactical rules.
 
 For every game-mechanic claim that affects advice:
 

@@ -147,6 +147,27 @@ class ValidateDataTests(unittest.TestCase):
         self.assertRegex(metadata, r"(?m)^name: osm-tactical-assistant$")
         self.assertRegex(metadata, r"(?m)^description: .+")
 
+    def test_nationality_bonus_is_not_active_guidance(self):
+        active_guidance = "\n".join(
+            (ROOT / path).read_text(encoding="utf-8")
+            for path in (
+                "SKILL.md",
+                "README.md",
+                "references/mechanics-and-economy.md",
+                "references/tactics-and-counters.md",
+            )
+        ).casefold()
+        mechanics = (ROOT / "references" / "mechanics-and-economy.md").read_text(
+            encoding="utf-8"
+        ).casefold()
+
+        self.assertIn(
+            "former claim that five same-nationality players yield a hidden "
+            "squad bonus is unverified",
+            mechanics,
+        )
+        self.assertNotIn("activate a hidden squad strength bonus", active_guidance)
+
 
 if __name__ == "__main__":
     unittest.main()
