@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kayrafarfar/osm-tactical-assistant/blob/main/schemas/match-observation.schema.json",
+  "title": "OSM match observation",
+  "description": "A structured record of one match for comparing tactical hypotheses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "date",
+    "venue",
+    "ratings",
+    "our_tactic",
+    "score",
+    "stats"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "opponent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "venue": {
+      "type": "string",
+      "enum": ["home", "away"]
+    },
+    "ratings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["us", "opponent"],
+      "properties": {
+        "us": {
+          "type": "number",
+          "minimum": 0
+        },
+        "opponent": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "our_tactic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formation"],
+      "properties": {
+        "formation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "game_plan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pressing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "style": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "tempo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "marking": {
+          "type": "string",
+          "enum": ["zonal", "man"]
+        },
+        "offside_trap": {
+          "type": "boolean"
+        },
+        "tackling": {
+          "type": "string",
+          "enum": ["careful", "normal", "aggressive", "reckless"]
+        }
+      }
+    },
+    "opponent_formation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["us", "opponent"],
+      "properties": {
+        "us": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "opponent": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shots": {
+          "$ref": "#/$defs/count_pair"
+        },
+        "shots_on_target": {
+          "$ref": "#/$defs/count_pair"
+        },
+        "possession_us": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "hypothesis_note": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "count_pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["us", "opponent"],
+      "properties": {
+        "us": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "opponent": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
