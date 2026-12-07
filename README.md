@@ -1,52 +1,54 @@
-# OSM Tactical Assistant Skill
+# OSM Tactical Assistant
 
-An AI agent skill that turns any LLM assistant into an **evidence-based, disciplined Online Soccer Manager (OSM) assistant manager**, replacing outdated internet myths with verified in-game mechanics.
+**Online Soccer Manager (OSM) için kanıta dayalı, kullanıcı kontrollü bir AI yardımcı menajer Skill'i.** Kadro ve rakip değerlendirmesi, maç planı, transfer önceliği ve maç geçmişi incelemesinde yardımcı olur. Kullanıcının oyun hesabına erişmez ve oyun içinde işlem yapmaz.
 
-Built from real-season measurements, flip-grinding economy tracking, form/rotation math, and strict epistemic source verification.
+## İlkeler
 
-## Features
+- Ekranda görülen veya kullanıcı tarafından sağlanan veriyi çıkarımlardan ve topluluk iddialarından ayırır.
+- Kaynağı, doğrulama yöntemini, tarihi ve oyun sürümünü mümkün olduğunda kaydeder; bilinmeyen mekanikleri doğrulanmış gerçekler gibi sunmaz.
+- Kadro, rakip, maç koşulları ve kullanılabilir taktik seçeneklerine göre riskleri açıklanmış alternatifler üretir.
+- Maç geçmişinden aşırı nedensellik çıkarmaz ve küçük örneklemleri kanıt saymaz.
+- Kullanıcının dilinde kısa, anlaşılır ve uygulanabilir yanıt verir.
 
-- **6-Tier Information Reliability System:** Separates official mechanics and live in-game measurements from single-source AI-generated fan-site rumors.
-- **Verified Transfer & Flip-Grinding Rules:** ~2.5x - 2.6x max ceiling multiplier, 85-rating pricing split, <25M fast-sale band, and 8 daily transfer simulation cycles.
-- **Pre-Match Decision Framework:** Position-specific line scoring (`FW=Att / MID=Mid / DEF=Def`), referee-based tackling, and coherent slider/marking/offside setups.
-- **Form & Derby Rotation Math:** 1-match rest = 100% form recovery, plus yellow-card protection ahead of key derbies.
+> **Önemli:** Önceki sürümdeki sayısal ekonomi, form ve taktik karşılaştırma iddialarının kaynak, yöntem ve tarihi yoktu. Bu iddialar denetlenerek doğrulanmamış olarak işaretlendi ve rehberden çıkarıldı. Depoda şu anda doğrulanmış OSM mekaniği kaydı bulunmuyor.
 
-## Repository Structure
+## Kurulum
 
-```text
-osm-tactical-assistant/
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   └── evidence-submission.yml
-│   └── workflows/
-│       └── validate-data.yml
-├── data/
-│   ├── evidence/
-│   └── matches/
-├── references/
-├── schemas/
-├── scripts/
-└── tests/
-```
+Bu depodaki `SKILL.md`, Skill biçimini tanıyan ajanlar için ana talimat dosyasıdır. Ajanınızın Skill kurulum yönergelerini izleyerek `SKILL.md` dosyasını ve ilişkili `references/`, `schemas/` içeriklerini birlikte yerleştirin. Örnek yollar:
 
-## Installation & Usage
+- Claude Code: `.claude/skills/osm-tactical-assistant/SKILL.md`
+- Codex: `$CODEX_HOME/skills/osm-tactical-assistant/SKILL.md`
 
-1. Clone this repository or download the `.zip` package.
-2. Add the `osm-tactical-assistant` folder (or `SKILL.md`) to your AI assistant's skill/instructions directory (Gemini, Claude, Cursor, etc.).
-3. Share screenshots or squad/opponent details from OSM and ask:
-   - *"Audit my squad, identify positional gaps, and build my transfer list."*
-   - *"My next opponent plays 4-4-2 with a strict referee. How should I set up?"*
-   - *"I have a derby in 3 days. Plan my rotation and form recovery."*
+Diğer ajanların `SKILL.md` desteğini ve kurulum yolunu ilgili ürün belgelerinden doğrulayın. [Agent Skills belirtimi](https://agentskills.io/) ortak `SKILL.md` biçimini açıklar; bu depodaki her ajana özgü yükleyici ayrıca test edilmemiştir.
 
-## Data Validation
+## Kullanım
 
-Evidence records and match observations are kept separate from the skill guidance:
+OSM ekran görüntülerini veya ilgili bilgileri ajanla paylaşarak örneğin şunları isteyin:
 
-- Evidence records use `schemas/evidence-record.schema.json` and belong in `data/evidence/`.
-- Match observations use `schemas/match-observation.schema.json` and belong in `data/matches/`.
-- Keep provenance and uncertainty explicit. The six reliability tiers in `SKILL.md` are unchanged; an observation or single-source claim must not be presented as an official mechanic.
+- “Kadromu pozisyonlara göre değerlendir; yedek derinliğindeki açıkları ve transfer önceliklerini sırala.”
+- “Bir sonraki maç için iki taktik seçeneği sun; kadromuzu, rakibi, saha durumunu ve oyuncuların uygunluğunu dikkate al.”
+- “Bu maç kayıtlarını karşılaştır. Kesin bir nedensellik iddiasında bulunmadan benzer ve farklı koşulları açıkla.”
 
-Each data file must contain one JSON record. Validate the repository data with Python 3.11 or newer:
+Ajan, yalnızca sonucu değiştirebilecek eksik bilgileri sorar. Okunamayan alanları tahmin etmez ve eksik verinin öneriyi nasıl etkilediğini belirtir.
+
+## Başvuru belgeleri ve veriler
+
+| Yol | Amaç |
+|---|---|
+| `SKILL.md` | Ana iş akışı, kanıt kuralları ve yanıt biçimi |
+| `references/mechanics-and-economy.md` | Doğrulanmamış mekanik uydurmadan kadro ve transfer kararı verme |
+| `references/tactics-and-counters.md` | Koşullu maç planı ve geçmiş sonuçları dikkatle değerlendirme |
+| `references/claim-audit.md` | Önceki sürümdeki mekanik ve taktik iddialarının tek tek denetimi |
+| `schemas/evidence-record.schema.json` | Kaynak, yöntem, kapsam ve statü içeren mekanik kanıt kayıtları |
+| `schemas/match-observation.schema.json` | Kullanıcının sağladığı/gözlemlediği maç sonucu ve koşulları |
+| `data/evidence/` | Kanıt JSON kayıtları |
+| `data/matches/` | Maç gözlem JSON kayıtları |
+
+Kayıtlara yalnızca gerçekten bilinen bilgileri ekleyin. Kanıt türünü, kaynağı ve yöntemi yazın; mümkünse oyun sürümü/platformu ile gözlem tarihini belirtin. Çelişkili kanıtları gizlemeyin. JSON Schema doğrulaması yalnızca yapıyı ve alan biçimlerini denetler; mekaniğin doğruluğunu kanıtlamaz. Depoda şu anda örnek maç veya mekanik kanıt verisi yoktur.
+
+## Kontroller
+
+Python 3.11+ ile depo kök dizininde çalıştırın:
 
 ```shell
 python -m pip install -r requirements-dev.txt
@@ -54,6 +56,8 @@ python scripts/validate_data.py
 python -m unittest discover -s tests
 ```
 
-The GitHub Actions workflow runs the validator and tests on pushes and pull requests.
+GitHub Actions, veri JSON Schema doğrulamasını, bağlantı denetimini ve birim testlerini Python 3.12 üzerinde çalıştırır. Testler belgelerdeki bozuk yerel bağlantıları da saptar.
 
-To propose a new or corrected claim, use the **Evidence submission** issue template and include the source or in-game observation needed to assess it.
+## Kanıt gönderme
+
+Yeni veya çelişkili iddialar için `.github/ISSUE_TEMPLATE/evidence-submission.yml` şablonunu kullanın. Ekran/kaynak, kontrol tarihi, oyun sürümü/platformu, deneme sayısı ve sınırlamaları mümkün olduğunca ekleyin. Kaynaksız bir iddiayı doğrulanmış rehber bilgisi olarak eklemeyin.

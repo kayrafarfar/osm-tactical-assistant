@@ -1,9 +1,10 @@
 # Evidence records
 
-Store one evidence record per `.json` file in this directory. Validate records
-against `schemas/evidence-record.schema.json` with `python scripts/validate_data.py`.
+Bu dizine her `.json` dosyasında bir kanıt kaydı ekleyin. Kök dizinden
+`python scripts/validate_data.py` çalıştırarak
+`schemas/evidence-record.schema.json` şemasına göre doğrulayın.
 
-Use the reliability tier definitions in `SKILL.md`. Record the provenance and
-scope of a claim, and keep unverified, inferred, and unknown information labeled
-as such. Do not copy a claim into the skill guidance just because it passes
-schema validation.
+Kanıt türünü, kaynağı, doğrulama yöntemini ve varsa tarih, oyun sürümü/platform,
+örneklem ve sınırlamaları kaydedin. Çelişkileri ve güncelliğini yitirmiş
+bilgileri açıkça belirtin. Kayıt şema doğrulamasından geçse bile iddiayı
+doğrulanmış saymayın; `SKILL.md` içindeki güven kurallarını izleyin.

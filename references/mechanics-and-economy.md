@@ -1,49 +1,24 @@
-# OSM Mechanics, Economy, and Squad Management
+# Mechanics, squad and transfer decisions
 
-This reference documents verified squad, training, and transfer-market rules grounded in live in-game measurements and official release notes.
+## Evidence status
 
-## 1. Transfer Market and Pricing
+This repository currently contains **no sourced or tested OSM mechanic records**. The earlier reference included unsourced market, economy, squad-rating, training, bonus and specialist rules; each has been moved to the [legacy claim audit](claim-audit.md) and is not an established fact.
 
-- **Maximum Price Ceiling:** Roughly **2.5x - 2.6x** of a player's base value. Dragging the slider past this cap yields no extra return. (Older guides claiming 1.3x - 1.5x are outdated.)
-- **85-Rating Pricing Rule:**
-  - `Rating < 85`: Max out the slider (100% ceiling).
-  - `Rating >= 85`: Set the slider to **75% - 80%** for reliable turnover.
-- **Fast-Sale Bands:**
-  - `<= 25M` listing price: Sells reliably and quickly.
-  - `> 30M` listing price: Very slow turnover; ties up transfer slots.
-  - **Slowest position group:** Forwards sell noticeably slower than midfielders and defenders.
-- **Simulation Cadence:** There are **8 transfer simulations per day** (every 2 hours). Keep all 4 transfer slots filled at all times; empty slots mean missed revenue.
-- **Transfer Costs:** Every purchase requires at least **1 Boss Coin** in addition to cash. You must hold the full offer amount in Club Funds before submitting a bid.
+Check the current in-game screen or a dated official source before relying on a mechanic. Record the platform, season/version if visible, observation date, exact screen/source and method in an [evidence record](../schemas/evidence-record.schema.json). If that context is unavailable, state that the mechanic is unknown or unverified. A record passing validation is not verification.
 
-## 2. Squad Structure and Line Scoring
+## Squad review without hidden formulas
 
-- **Lineup Rating Formula:**
-  - Forwards = **Att** stat only
-  - Midfielders = **Mid** stat (`(Att + Def) / 2`)
-  - Defenders and Goalkeepers = **Def** stat only
-  - *Note:* The market's general "Ovr" column understates defenders and forwards. Always evaluate targets by their position-specific primary stat.
-- **Ideal Squad Size:** 18 - 22 players (an A-team XI plus a competitive B-team rotation). Larger squads waste wages.
-- **Position & Nationality Bonuses:**
-  - Playing players in their exact natural position grants a small performance bonus.
-  - Holding **5 or more players of the same nationality** activates a hidden squad strength bonus.
+1. Copy the displayed player name/identifier, natural position, attributes or ratings, condition and availability as shown. Do not infer hidden role bonuses or translate one position's rating into another's unless the game documents it.
+2. Group the supplied players by position and identify likely starters and available substitutes. Show gaps and starter-to-backup differences only where the supplied measures are comparable.
+3. Use the user's priorities (for example immediate strength, depth, budget, youth development) to rank needs. If a preference or important player detail is missing, label the assumption rather than inventing it.
+4. Distinguish observed facts from judgments such as "upgrade" or "better fit." Explain which visible attributes support the judgment and what remains unknown.
 
-## 3. Training, Age, and Progression
+## Transfer and budget decisions
 
-- **Under-25 Advantage:** Players aged 25 and under develop significantly faster.
-- **110-Rating Soft Cap:** Per official balance updates, player progression slows down sharply above ~110 overall. Prioritize training younger, lower-rated players over 100+ veterans.
-- **Training Efficiency:** Training the same player multiple times in a single day yields diminishing returns. Pick players whose training progress bar is closest to 100% for quick +1 upgrades.
-- **Value Growth:** Training directly raises market value ("Buy -> Train -> Sell higher" is a core profit loop).
+There are no verified price multipliers, sale-time bands, transfer-cadence rules, currency fees, squad-size targets or guaranteed market returns in this repository. Do not quote the old figures in the audit as current advice.
 
-## 4. Specialists
+Use the user's current budget and the in-game listing/offer screens. Compare the candidate's displayed price and attributes with available alternatives and the identified squad need. State costs and risks only to the precision the user supplied. If likely sale value or return cannot be established, present it as uncertain and include a wait/keep option. Never assume premium currency should be spent.
 
-Ignore percentage indicators on player cards and assign specialists strictly by role and age:
+## Training, progression and club management
 
-- **Captain:** Oldest, most experienced player in the starting XI.
-- **Penalties:** Highest-Att forward.
-- **Free Kicks & Corners:** Highest-rated midfielder.
-
-## 5. Club Economy and Stadium Upgrades
-
-- **Sponsors:** Keep all 4 sponsor boards active and renew immediately upon expiry.
-- **Savings Account (2% Interest):** Move idle cash into Savings before matchday to earn free 2% interest.
-- **Upgrade Priority:** `Training Ground` (first priority for faster player growth) -> `Stadium Capacity` (matchday revenue) -> `Pitch Quality` (home performance bonus).
+Training speed, age effects, progression caps, repeat-training effects, market-value changes, specialist selection, sponsor counts, savings returns and upgrade priorities are unverified here. Treat each as unknown until evidence is recorded for the relevant game version and platform. Avoid investing the user's resources based on the former guide's unsupported figures.
