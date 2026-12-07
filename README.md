@@ -15,11 +15,18 @@ Built from real-season measurements, flip-grinding economy tracking, form/rotati
 
 ```text
 osm-tactical-assistant/
-├── README.md
-├── SKILL.md
-└── references/
-    ├── mechanics-and-economy.md
-    └── tactics-and-counters.md
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   └── evidence-submission.yml
+│   └── workflows/
+│       └── validate-data.yml
+├── data/
+│   ├── evidence/
+│   └── matches/
+├── references/
+├── schemas/
+├── scripts/
+└── tests/
 ```
 
 ## Installation & Usage
@@ -30,3 +37,23 @@ osm-tactical-assistant/
    - *"Audit my squad, identify positional gaps, and build my transfer list."*
    - *"My next opponent plays 4-4-2 with a strict referee. How should I set up?"*
    - *"I have a derby in 3 days. Plan my rotation and form recovery."*
+
+## Data Validation
+
+Evidence records and match observations are kept separate from the skill guidance:
+
+- Evidence records use `schemas/evidence-record.schema.json` and belong in `data/evidence/`.
+- Match observations use `schemas/match-observation.schema.json` and belong in `data/matches/`.
+- Keep provenance and uncertainty explicit. The six reliability tiers in `SKILL.md` are unchanged; an observation or single-source claim must not be presented as an official mechanic.
+
+Each data file must contain one JSON record. Validate the repository data with Python 3.11 or newer:
+
+```shell
+python -m pip install -r requirements-dev.txt
+python scripts/validate_data.py
+python -m unittest discover -s tests
+```
+
+The GitHub Actions workflow runs the validator and tests on pushes and pull requests.
+
+To propose a new or corrected claim, use the **Evidence submission** issue template and include the source or in-game observation needed to assess it.

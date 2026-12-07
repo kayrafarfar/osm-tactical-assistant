@@ -1,0 +1,52 @@
+name: Evidence submission
+description: Submit sourced OSM evidence or propose a correction to a claim.
+title: "[Evidence] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the claim's uncertainty explicit. A submission does not become verified solely because it is reproducible or passes data validation.
+  - type: input
+    id: claim
+    attributes:
+      label: Claim or correction
+      description: State the specific OSM mechanic or claim being discussed.
+      placeholder: Describe one claim.
+    validations:
+      required: true
+  - type: dropdown
+    id: reliability-tier
+    attributes:
+      label: Proposed reliability tier
+      description: Use the six-tier system documented in SKILL.md.
+      options:
+        - "1 - Official"
+        - "2 - Reliable observation"
+        - "3 - Multiple independent sources"
+        - "4 - Single-source claim"
+        - "5 - Inference"
+        - "6 - Unknown"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and provenance
+      description: Link the official page, describe the in-game observation, or identify independent sources.
+      placeholder: Include links, observation date, and how the evidence was collected.
+    validations:
+      required: true
+  - type: input
+    id: game-version
+    attributes:
+      label: Game version, season, and platform
+      description: Add the context needed to reproduce or assess the evidence.
+    validations:
+      required: false
+  - type: textarea
+    id: uncertainty
+    attributes:
+      label: Limitations or uncertainty
+      description: Note conflicting results, sample size, or details that could not be verified.
+    validations:
+      required: false
