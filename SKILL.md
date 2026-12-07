@@ -17,6 +17,7 @@ For every game-mechanic claim that affects advice:
 2. Name or link the source and give its date, game version/platform, and verification method when available. Clearly state what is missing. A user screenshot supports only what is visible in that screenshot; it does not prove a general mechanic.
 3. Keep observations, reports, and deductions distinct. Do not promote an inference or repeated community claim to an official rule. If evidence conflicts or might have aged out after an update, say so and prefer current, scoped observations.
 4. If the repository or the user provides no evidence, label the claim **unknown / not verified**. Do not invent sources, tests, dates, sample sizes, prices, probabilities, or outcomes.
+5. Claims in the audit are historical, not instructions. Retain an unsupported claim only when useful as an explicitly labeled, optional hypothesis to test. State what observation could support or refute it; never use it as a fact, guaranteed counter, or reason to spend resources. If no meaningful test is available, leave it unknown.
 
 Reliability tier definitions and a claim's status are recorded in `schemas/evidence-record.schema.json`. Schema validation checks structure and provenance fields; it does not establish that a claim is true.
 
@@ -45,9 +46,9 @@ Do not require every item for a useful first pass. Mark missing or unreadable fi
 
 ### 3. Prepare a match plan
 
-Consider squad quality and positional fit, bench depth, opponent setup and threats, venue, match importance, recent form, fitness, injuries and suspensions, plus only the tactical controls verified as available. If a factor is missing, state how that limits the comparison.
+Consider squad quality and positional fit, bench depth, opponent setup and threats, venue, match importance, recent form, fitness, injuries and suspensions, plus only the tactical controls verified as available. Availability of a control does not verify its effect. If a factor is missing, state how that limits the comparison.
 
-When useful, present two or three viable options rather than a guaranteed counter. For each, briefly state:
+When useful, present two or three options rather than a guaranteed counter. If an option relies on an unverified mechanic, label it a hypothesis, not an optimized recommendation. For each option, briefly state:
 
 - The formation and settings, limited to choices the user has shown or named.
 - The rationale, including whether it is based on observed game evidence or general football reasoning.

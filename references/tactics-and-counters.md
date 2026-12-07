@@ -22,6 +22,10 @@ Then give the user a preferred option and, where meaningful, an alternative. Exp
 
 Do not treat a tactical slider value, referee color, offside setting, marking choice, lineup instruction or other UI label as universal across versions/platforms. Ask for the relevant screen or exact options if it matters.
 
+## Testing a tactical hypothesis
+
+The former formation counters, marking/offside rules and referee-to-tackling mappings in the audit are not match instructions. If the user wants to evaluate one, label it as an unverified hypothesis, record the exact available settings and game context, then compare observed results while noting differences in squad strength, opponent, venue and lineup. One result does not verify a counter or mechanic; do not present a proposed test as a prediction or guaranteed advantage.
+
 ## Record a match
 
 `schemas/match-observation.schema.json` describes optional structured records. Save only results and conditions supplied by the user or transcribed from a screenshot. Record uncertainty rather than guessing unreadable values. Useful observations include:

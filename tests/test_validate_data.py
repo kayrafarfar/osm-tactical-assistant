@@ -168,6 +168,28 @@ class ValidateDataTests(unittest.TestCase):
         )
         self.assertNotIn("activate a hidden squad strength bonus", active_guidance)
 
+    def test_legacy_mechanics_are_not_active_instructions(self):
+        active_guidance = "\n".join(
+            (ROOT / path).read_text(encoding="utf-8")
+            for path in (
+                "SKILL.md",
+                "references/mechanics-and-economy.md",
+                "references/tactics-and-counters.md",
+            )
+        ).casefold()
+        unsupported_instructions = (
+            "every transfer simulation window (8 per day, every 2 hours)",
+            "85 and above, set slider to the 75% - 80% band",
+            "resting a player for one match restores them to 100% form",
+            "if defenders equal forwards",
+            "green (lenient) | reckless",
+            "vs 4-3-3 a/b",
+        )
+
+        for instruction in unsupported_instructions:
+            with self.subTest(instruction=instruction):
+                self.assertNotIn(instruction, active_guidance)
+
 
 if __name__ == "__main__":
     unittest.main()
